@@ -276,5 +276,5 @@ npm run dist
 <p align="center">
   <sub>Lyrics lookup sends song details to online services. Turn it off in Settings → Online.<br>
   The music library in these screenshots is made up.<br>
-  <a href="CHANGELOG.md">Changelog</a> · <a href="THIRD-PARTY-NOTICES.txt">Third-party notices</a></sub>
+  <a href="LICENSE">MIT license</a> · <a href="CHANGELOG.md">Changelog</a> · <a href="THIRD-PARTY-NOTICES.txt">Third-party notices</a></sub>
 </p>
