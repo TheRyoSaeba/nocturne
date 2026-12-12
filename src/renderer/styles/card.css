@@ -1,0 +1,240 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  color: #fff;
+  font: 14px/1.35 'Outfit Variable', 'Segoe UI', sans-serif;
+  user-select: none;
+}
+
+button {
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+.card {
+  position: absolute;
+  inset: 12px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  overflow: hidden;
+  padding: 12px 14px 14px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 24px;
+  background: linear-gradient(135deg, #3b2b86, #7c2f72);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.38);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateX(28px);
+  transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+
+.card.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.backdrop {
+  position: absolute;
+  inset: -40px;
+  background: center / cover no-repeat;
+  filter: blur(30px) saturate(1.9) brightness(0.58);
+}
+
+.cover {
+  position: relative;
+  flex: none;
+  width: 68px;
+  height: 68px;
+  border-radius: 16px;
+  background: linear-gradient(140deg, #8b6cff, #ff7aa2) center / cover no-repeat;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+.body {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.body strong,
+.body > span {
+  overflow: hidden;
+  padding-right: 18px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.body strong {
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.body > span {
+  font-size: 12.5px;
+  opacity: 0.72;
+}
+
+.row {
+  position: relative;
+  height: 28px;
+  margin-top: 2px;
+}
+
+.bars {
+  position: absolute;
+  bottom: 7px;
+  left: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 13px;
+  transition: opacity 0.2s;
+}
+
+.bars i {
+  width: 3px;
+  height: 100%;
+  border-radius: 2px;
+  background: #fff;
+  transform: scaleY(0.25);
+  transform-origin: bottom;
+}
+
+.is-playing .bars i {
+  animation: bounce 0.8s ease-in-out infinite alternate;
+}
+
+.is-playing .bars i:nth-child(2) {
+  animation-duration: 0.6s;
+  animation-delay: -0.3s;
+}
+
+.is-playing .bars i:nth-child(3) {
+  animation-duration: 1s;
+  animation-delay: -0.6s;
+}
+
+.is-playing .bars i:nth-child(4) {
+  animation-duration: 0.7s;
+  animation-delay: -0.15s;
+}
+
+@keyframes bounce {
+  from {
+    transform: scaleY(0.2);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.controls {
+  position: absolute;
+  inset: 0 auto 0 -6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.controls button {
+  width: 30px;
+  height: 28px;
+  border-radius: 999px;
+}
+
+.controls button:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.controls .main {
+  width: 28px;
+  background: #fff;
+  color: #140f22;
+}
+
+.controls .main:hover {
+  background: #fff;
+  transform: scale(1.08);
+}
+
+.card:hover .controls {
+  opacity: 1;
+  transform: none;
+}
+
+.card:hover .bars {
+  opacity: 0;
+}
+
+.is-playing .is-play,
+.card:not(.is-playing) .is-pause {
+  display: none;
+}
+
+.close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.close svg {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+.close:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.card:hover .close {
+  opacity: 0.85;
+}
+
+.progress {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.progress i {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: #fff;
+  transition: width 0.25s linear;
+}

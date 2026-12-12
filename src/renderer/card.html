@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' art: data:; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Nocturne — now playing</title>
+  </head>
+  <body>
+    <div id="card" class="card">
+      <div id="backdrop" class="backdrop"></div>
+      <div id="cover" class="cover"></div>
+      <div class="body">
+        <strong id="title"></strong>
+        <span id="artist"></span>
+        <div class="row">
+          <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <div class="controls">
+            <button id="prev" type="button" aria-label="Previous">
+              <svg viewBox="0 0 24 24"><path d="M6 5h2.4v14H6zM19 5.6v12.8a.8.8 0 0 1-1.2.7l-8.6-6.4a.8.8 0 0 1 0-1.4l8.6-6.4a.8.8 0 0 1 1.2.7Z" /></svg>
+            </button>
+            <button id="toggle" type="button" class="main" aria-label="Play or pause">
+              <svg class="is-play" viewBox="0 0 24 24"><path d="M8 5.4v13.2a.8.8 0 0 0 1.2.7l10-6.6a.8.8 0 0 0 0-1.4l-10-6.6a.8.8 0 0 0-1.2.7Z" /></svg>
+              <svg class="is-pause" viewBox="0 0 24 24"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z" /></svg>
+            </button>
+            <button id="next" type="button" aria-label="Next">
+              <svg viewBox="0 0 24 24"><path d="M15.6 5H18v14h-2.4zM5 5.6v12.8a.8.8 0 0 0 1.2.7l8.6-6.4a.8.8 0 0 0 0-1.4L6.2 4.9a.8.8 0 0 0-1.2.7Z" /></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <button id="close" type="button" class="close" aria-label="Dismiss">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></svg>
+      </button>
+      <div class="progress"><i id="fill"></i></div>
+    </div>
+    <script type="module" src="./card.ts"></script>
+  </body>
+</html>

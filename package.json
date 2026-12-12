@@ -1,0 +1,93 @@
+{
+  "name": "nocturne",
+  "productName": "Nocturne",
+  "version": "1.5.0",
+  "description": "Nocturne — a local music player",
+  "author": "Nocturne",
+  "private": true,
+  "license": "UNLICENSED",
+  "main": "dist/main/main.js",
+  "scripts": {
+    "icons": "node scripts/make-icons.mjs",
+    "build": "node scripts/build.mjs",
+    "start": "npm run build && electron .",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "dist": "npm run typecheck && npm run build && electron-builder --win"
+  },
+  "build": {
+    "appId": "app.nocturne.player",
+    "productName": "Nocturne",
+    "copyright": "Nocturne",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**",
+      "package.json"
+    ],
+    "asar": true,
+    "electronLanguages": [
+      "en-US"
+    ],
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "fileAssociations": [
+        {
+          "ext": [
+            "mp3",
+            "flac",
+            "m4a",
+            "aac",
+            "wav",
+            "ogg",
+            "oga",
+            "opus"
+          ],
+          "name": "Audio file",
+          "description": "Audio file",
+          "role": "Viewer"
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "Nocturne",
+      "artifactName": "Nocturne-Setup-${version}.exe",
+      "deleteAppDataOnUninstall": false
+    },
+    "portable": {
+      "artifactName": "Nocturne-${version}-Portable.exe"
+    }
+  },
+  "devDependencies": {
+    "@fontsource-variable/outfit": "^5.3.1",
+    "@resvg/resvg-js": "^2.6.2",
+    "@tanstack/react-virtual": "^3.14.34",
+    "@types/node": "^22.20.8",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "bonjour-service": "^1.4.4",
+    "castv2": "^0.1.10",
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "lucide-react": "^1.91.0",
+    "music-metadata": "^13.3.0",
+    "playwright-core": "^1.66.0",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.2",
+    "zustand": "^5.1.0"
+  }
+}

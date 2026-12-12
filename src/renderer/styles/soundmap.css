@@ -1,0 +1,416 @@
+.content-map {
+  overflow: hidden;
+  padding: 0;
+  mask-image: none;
+}
+
+.content-map .content-inner {
+  height: 100%;
+  max-width: none;
+  padding: 0;
+}
+
+.content-map .content-inner > .empty {
+  height: 100%;
+}
+
+.sky {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  background: radial-gradient(120% 100% at 50% 45%, rgba(7, 5, 18, 0.8), rgba(7, 5, 18, 0.56) 70%, rgba(7, 5, 18, 0.36));
+  outline: none;
+  -webkit-app-region: no-drag;
+  touch-action: none;
+}
+
+:root[data-theme='light'] .sky {
+  background: radial-gradient(120% 100% at 50% 45%, rgba(250, 249, 255, 0.86), rgba(250, 249, 255, 0.62) 70%, rgba(250, 249, 255, 0.4));
+}
+
+.sky:focus-visible {
+  outline: none;
+}
+
+.sky-stars,
+.sky-top {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.sky-stars {
+  pointer-events: none;
+}
+
+.sky-top {
+  cursor: grab;
+  animation: fade 0.8s;
+}
+
+.sky-top:active {
+  cursor: grabbing;
+}
+
+.sky.is-gathering .sky-top {
+  cursor: crosshair;
+}
+
+.sky-note {
+  position: absolute;
+  top: 50%;
+  width: 100%;
+  text-align: center;
+}
+
+.sky-said {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.sky-axis {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--glass);
+  color: var(--text-3);
+}
+
+.sky-axis.is-top {
+  top: 74px;
+  left: calc(50% - 17px);
+}
+
+.sky-axis.is-bottom {
+  bottom: 14px;
+  left: calc(50% - 17px);
+}
+
+.sky.has-player .sky-axis.is-bottom {
+  bottom: 110px;
+}
+
+.sky-axis.is-left {
+  top: calc(50% - 34px);
+  left: 14px;
+}
+
+.sky-axis.is-right {
+  top: calc(50% - 34px);
+  right: 14px;
+}
+
+.map-tools {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 5px;
+  border-radius: 999px;
+}
+
+.sky.has-player .map-tools {
+  bottom: 114px;
+}
+
+.map-tools i {
+  width: 20px;
+  height: 1px;
+  margin: 4px 0;
+  background: var(--line-2);
+}
+
+.map-tools .icon-btn.is-active {
+  background: var(--orb);
+  color: var(--orb-ink);
+}
+
+@media (max-height: 700px) {
+  .sky-axis.is-right {
+    top: 150px;
+  }
+
+  .map-tools {
+    gap: 0;
+  }
+
+  .map-tools .icon-btn {
+    width: 34px;
+    height: 32px;
+  }
+}
+
+.map-listening {
+  position: absolute;
+  top: 72px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  height: 42px;
+  padding: 0 14px 0 3px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  animation: rise 0.4s;
+}
+
+.map-listening svg:first-child {
+  width: 36px;
+  height: 36px;
+  transform: rotate(-90deg);
+  fill: none;
+  stroke: var(--press);
+  stroke-width: 2.5;
+}
+
+.map-listening svg .done {
+  stroke: var(--accent);
+  stroke-dasharray: 100;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.4s;
+}
+
+.map-listening > svg + svg {
+  position: absolute;
+  left: 15px;
+}
+
+.map-listening span {
+  margin-left: 9px;
+}
+
+.map-listening em {
+  color: var(--text-3);
+  font-style: normal;
+}
+
+.map-listening.is-paused {
+  color: var(--text-3);
+}
+
+.star-card {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  width: 188px;
+  padding: 10px 10px 12px;
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
+  pointer-events: none;
+  transform: translateY(-50%);
+  animation: fade 0.14s;
+  z-index: 3;
+}
+
+.star-card.is-flipped {
+  transform: translate(-100%, -50%);
+}
+
+.star-card .art {
+  width: 168px;
+  height: 168px;
+  margin-bottom: 9px;
+  border-radius: 14px;
+}
+
+.star-card strong,
+.star-card > span {
+  overflow: hidden;
+  padding: 0 3px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.star-card strong {
+  font-size: 14.5px;
+  font-weight: 620;
+}
+
+.star-card > span {
+  color: var(--text-3);
+  font-size: 12.5px;
+}
+
+.star-meters {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 5px 12px;
+  margin-top: 9px;
+  padding: 0 3px;
+}
+
+.star-tempo {
+  display: flex;
+  grid-row: span 2;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.star-tempo i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: star-beat linear infinite;
+}
+
+.star-tempo b {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes star-beat {
+  0% {
+    opacity: 1;
+    transform: scale(1.5);
+  }
+  60% {
+    opacity: 0.35;
+    transform: none;
+  }
+}
+
+.star-meter {
+  display: flex;
+  grid-column: 2;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-3);
+}
+
+.star-meter span {
+  position: relative;
+  flex: 1;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--press);
+}
+
+.star-meter span i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: 4px;
+  background: var(--accent);
+}
+
+.star-meter.is-tone span i {
+  top: -2px;
+  bottom: -2px;
+  width: 8px;
+  margin-left: -4px;
+}
+
+.star-unheard {
+  margin-top: 8px;
+  padding: 0 3px;
+  color: var(--text-3);
+  font-size: 12px;
+  font-style: normal;
+}
+
+.map-bar {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  transform: translateX(-50%);
+  animation: map-rise 0.35s cubic-bezier(0.2, 1.1, 0.3, 1);
+  z-index: 4;
+}
+
+.sky.has-player .map-bar {
+  bottom: 114px;
+}
+
+@keyframes map-rise {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 18px);
+  }
+}
+
+.map-fan {
+  display: flex;
+  padding-left: 12px;
+}
+
+.map-fan .art {
+  width: 46px;
+  height: 46px;
+  margin-left: -16px;
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+}
+
+.map-count {
+  display: flex;
+  flex-direction: column;
+  min-width: 62px;
+  margin: 0 8px;
+  line-height: 1.15;
+}
+
+.map-count strong {
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+}
+
+.map-count em {
+  color: var(--text-3);
+  font-size: 11.5px;
+  font-style: normal;
+  white-space: nowrap;
+}
+
+.map-play {
+  width: 48px;
+  height: 48px;
+  margin-right: 4px;
+}
+
+.map-hint {
+  position: absolute;
+  bottom: 58px;
+  left: 50%;
+  display: flex;
+  gap: 20px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  color: var(--text-2);
+  font-size: 13px;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translateX(-50%);
+  animation: map-rise 0.5s 0.6s backwards;
+}
+
+.sky.has-player .map-hint {
+  bottom: 156px;
+}
+
+.map-hint span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}

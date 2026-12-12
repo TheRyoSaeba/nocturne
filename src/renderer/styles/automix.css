@@ -1,0 +1,213 @@
+.mix-badge {
+  position: relative;
+  color: var(--accent);
+}
+
+.mix-badge:hover:not(:disabled) {
+  color: var(--accent);
+}
+
+.mix-badge.is-away {
+  color: var(--text-3);
+  opacity: 0.55;
+}
+
+.mix-badge i {
+  position: absolute;
+  top: 7px;
+  right: 6px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor;
+}
+
+.mix-badge.is-mixing svg {
+  animation: mix-breathe 0.9s ease-in-out infinite;
+}
+
+@keyframes mix-breathe {
+  50% {
+    transform: scale(1.25) rotate(20deg);
+  }
+}
+
+.mix-zone {
+  position: absolute;
+  top: 1px;
+  bottom: 1px;
+  min-width: 3px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 45%, transparent));
+  border-right: 2px solid var(--accent);
+  pointer-events: none;
+}
+
+.mix-zone.is-beat {
+  background:
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--accent) 55%, transparent) 0 2px, transparent 2px 7px),
+    linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 30%, transparent));
+}
+
+.mix-skip {
+  position: absolute;
+  top: 9px;
+  right: 0;
+  bottom: 9px;
+  border-radius: 3px;
+  background: repeating-linear-gradient(135deg, var(--text-3) 0 1.5px, transparent 1.5px 5px);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.mix-arrives {
+  position: absolute;
+  top: -9px;
+  width: 18px;
+  height: 18px;
+  margin-left: -9px;
+  border: 1.5px solid var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 70%, transparent);
+  overflow: hidden;
+  pointer-events: none;
+  animation: fade 0.5s;
+}
+
+.mix-arrives .art {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+
+.seek.is-compact .mix-arrives {
+  display: none;
+}
+
+.mix-ribbon {
+  --mix: 0;
+  position: absolute;
+  bottom: 116px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px;
+  border-radius: 999px;
+  transform: translateX(-50%);
+  animation: mix-in 0.45s cubic-bezier(0.2, 1.2, 0.3, 1);
+  pointer-events: auto;
+  z-index: 8;
+}
+
+.mix-ribbon.is-immersed {
+  top: 62px;
+  bottom: auto;
+  z-index: 60;
+}
+
+@keyframes mix-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 24px) scale(0.9);
+  }
+}
+
+.mix-cover {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  overflow: hidden;
+  animation: spin 7s linear infinite;
+}
+
+.mix-cover .art {
+  width: 100%;
+  height: 100%;
+}
+
+.mix-cover.is-out {
+  opacity: calc(1 - var(--mix) * 0.6);
+  scale: calc(1 - var(--mix) * 0.18);
+}
+
+.mix-cover.is-in {
+  opacity: calc(0.4 + var(--mix) * 0.6);
+  scale: calc(0.82 + var(--mix) * 0.18);
+  box-shadow: 0 0 calc(var(--mix) * 26px) color-mix(in srgb, var(--accent) 70%, transparent);
+}
+
+.mix-bridge {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  width: 150px;
+  color: var(--text-2);
+}
+
+.mix-line {
+  width: 100%;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--press);
+  overflow: hidden;
+}
+
+.mix-line i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--accent);
+  transform: scaleX(var(--mix));
+  transform-origin: left;
+}
+
+.mix-beats {
+  display: flex;
+  gap: 9px;
+  padding: 4px 0;
+}
+
+.mix-beats i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.25;
+  animation: mix-beat calc(var(--beat) * 4) steps(1, end) infinite;
+}
+
+.mix-beats i:nth-child(2) {
+  animation-delay: calc(var(--beat) * -3);
+}
+
+.mix-beats i:nth-child(3) {
+  animation-delay: calc(var(--beat) * -2);
+}
+
+.mix-beats i:nth-child(4) {
+  animation-delay: calc(var(--beat) * -1);
+}
+
+@keyframes mix-beat {
+  0% {
+    opacity: 1;
+    transform: scale(1.45);
+  }
+  25% {
+    opacity: 0.25;
+    transform: none;
+  }
+}
+
+.mix-bridge em {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  color: var(--text-3);
+  font-size: 11px;
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+}

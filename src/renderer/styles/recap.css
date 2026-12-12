@@ -1,0 +1,327 @@
+.recap {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #07050f;
+  color: #fff;
+  -webkit-app-region: no-drag;
+  animation: fade 0.35s;
+  z-index: 76;
+}
+
+.recap-glow {
+  position: absolute;
+  inset: -12%;
+  background-position: center;
+  background-size: cover;
+  filter: blur(90px) saturate(2) brightness(0.32);
+  animation: fade 1.2s;
+  pointer-events: none;
+}
+
+.recap-top {
+  position: relative;
+  display: grid;
+  flex: none;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  height: 52px;
+  padding: 0 8px 0 14px;
+}
+
+.recap-top > div:nth-child(2) {
+  height: 100%;
+  -webkit-app-region: drag;
+}
+
+.recap .icon-btn,
+.recap .window-buttons button {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.recap .icon-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
+.recap-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  container-type: size;
+  touch-action: none;
+}
+
+.recap-wait {
+  display: grid;
+  place-items: center;
+  height: 100%;
+}
+
+.recap-deck {
+  --card-h: min(100cqh - 22px, (100cqw - 190px) * 1.25);
+  --card-w: calc(var(--card-h) * 0.8);
+  position: absolute;
+  inset: 0;
+}
+
+.recap-card {
+  position: absolute;
+  top: calc(50% + 7px);
+  left: 50%;
+  width: var(--card-w);
+  height: var(--card-h);
+  border-radius: 28px;
+  box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.12);
+  cursor: pointer;
+  opacity: 0.28;
+  transform: translate(calc(-50% + var(--o) * (var(--card-w) * 0.92 + 70px) + var(--drag)), -50%) scale(0.82);
+  transition: transform 0.55s cubic-bezier(0.2, 0.9, 0.25, 1), opacity 0.4s;
+}
+
+.recap-card.is-front {
+  opacity: 1;
+  transform: translate(calc(-50% + var(--drag)), -50%);
+  z-index: 1;
+}
+
+.recap-deck.is-dragging .recap-card {
+  cursor: grabbing;
+  transition: none;
+}
+
+.recap-bars {
+  position: absolute;
+  top: calc(50% + 7px - var(--card-h) / 2 - 13px);
+  left: 50%;
+  display: flex;
+  gap: 5px;
+  width: calc(var(--card-w) - 36px);
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+.recap-bars i {
+  flex: 1;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.recap-bars b {
+  display: block;
+  height: 100%;
+  background: #fff;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+.recap-bars i.is-done b {
+  transform: none !important;
+}
+
+.recap-arrow {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 50%;
+  background: rgba(10, 7, 22, 0.55);
+  color: #fff;
+  backdrop-filter: blur(14px);
+  translate: 0 -50%;
+  transition: background-color 0.15s, opacity 0.2s;
+  z-index: 3;
+}
+
+.recap-arrow:hover:not(:disabled) {
+  background: #fff;
+  color: #120d24;
+}
+
+.recap-arrow:disabled {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.recap-arrow.is-back {
+  left: max(14px, calc(50% - var(--card-w) / 2 - 72px));
+}
+
+.recap-arrow.is-next {
+  right: max(14px, calc(50% - var(--card-w) / 2 - 72px));
+}
+
+.recap-foot {
+  position: relative;
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 36px;
+  padding: 8px 16px 16px;
+}
+
+.recap-when,
+.recap-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.recap-when strong {
+  min-width: 132px;
+  text-align: center;
+}
+
+.recap .seg {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.recap .seg button {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.recap .seg button.is-on {
+  background: #fff;
+  color: #120d24;
+}
+
+.recap .btn.is-glass {
+  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.recap .btn.is-glass:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.recap .btn.is-primary {
+  background: #fff;
+  color: #120d24;
+}
+
+.recap-banner {
+  position: relative;
+  margin-bottom: 18px;
+}
+
+.recap-banner-main {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  width: 100%;
+  height: 148px;
+  padding: 0 28px 0 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background:
+    radial-gradient(80% 160% at 100% 0%, color-mix(in srgb, var(--accent) 55%, transparent), transparent 62%),
+    linear-gradient(115deg, #24174d, #4a1d5e 55%, #7a2f55);
+  box-shadow: var(--shadow);
+  color: #fff;
+  text-align: left;
+  transition: transform 0.2s;
+}
+
+.recap-banner-main:hover {
+  transform: translateY(-2px);
+}
+
+.recap-banner-records {
+  position: relative;
+  flex: none;
+  width: 340px;
+  height: 100%;
+}
+
+.recap-banner-records > span {
+  position: absolute;
+  top: 50%;
+  left: calc(-30px + var(--i, 0) * 56px);
+  width: 128px;
+  height: 128px;
+  padding: 36px;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle, #0b0912 0 2px, #1b1727 2px 3px);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+  translate: 0 -50%;
+  transition: left 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2), rotate 0.8s;
+}
+
+.recap-banner-records > span:nth-child(1) { --i: 0; z-index: 5; }
+.recap-banner-records > span:nth-child(2) { --i: 1; z-index: 4; }
+.recap-banner-records > span:nth-child(3) { --i: 2; z-index: 3; }
+.recap-banner-records > span:nth-child(4) { --i: 3; z-index: 2; }
+.recap-banner-records > span:nth-child(5) { --i: 4; z-index: 1; }
+
+.recap-banner-main:hover .recap-banner-records > span {
+  left: calc(-22px + var(--i, 0) * 58px);
+  rotate: 60deg;
+}
+
+.recap-banner-records .art {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+
+.recap-banner-words {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  line-height: 0.95;
+}
+
+.recap-banner-words strong {
+  font-size: clamp(46px, 6vw, 76px);
+  font-weight: 220;
+  letter-spacing: -0.04em;
+}
+
+.recap-banner-words em {
+  font-size: 19px;
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+}
+
+.recap-banner-play {
+  width: 62px;
+  height: 62px;
+  background: #fff;
+  color: #1c1238;
+}
+
+.recap-banner-month {
+  position: absolute;
+  right: 108px;
+  bottom: 16px;
+  height: 30px;
+  padding: 0 14px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.recap-banner-month:hover {
+  background: #fff;
+  color: #1c1238;
+}
+
+@media (max-width: 1120px) {
+  .recap-banner-records { width: 230px; }
+  .recap-banner-records > span:nth-child(n + 4) { display: none; }
+}
