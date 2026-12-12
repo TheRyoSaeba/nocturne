@@ -99,5 +99,5 @@ npm run dist
 
 <p align="center">
   <sub>Lyrics lookup sends song details to online services. Turn it off in Settings → Online.<br>
-  Screenshots use made-up artists and artwork.</sub>
+  The music library in these screenshots is made up.</sub>
 </p>
