@@ -12,7 +12,8 @@
     "build": "node scripts/build.mjs",
     "start": "npm run build && electron .",
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "dist": "npm run typecheck && npm run build && electron-builder --win"
+    "dist": "npm run typecheck && npm run build && npm run notices && electron-builder --win --publish never",
+    "notices": "node scripts/make-notices.mjs"
   },
   "build": {
     "appId": "app.nocturne.player",
@@ -34,7 +35,8 @@
       "icon": "build/icon.png",
       "target": [
         "nsis",
-        "portable"
+        "portable",
+        "zip"
       ],
       "fileAssociations": [
         {
@@ -52,7 +54,8 @@
           "description": "Audio file",
           "role": "Viewer"
         }
-      ]
+      ],
+      "artifactName": "Nocturne-${version}-win.${ext}"
     },
     "nsis": {
       "oneClick": false,
@@ -64,7 +67,10 @@
     },
     "portable": {
       "artifactName": "Nocturne-${version}-Portable.exe"
-    }
+    },
+    "extraFiles": [
+      "THIRD-PARTY-NOTICES.txt"
+    ]
   },
   "devDependencies": {
     "@fontsource-variable/outfit": "^5.3.1",
